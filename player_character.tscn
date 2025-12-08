@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://db55087bfi67s"]
+
+[ext_resource type="Script" uid="uid://b6mywa7ljp8nm" path="res://player_character.gd" id="1_02ohv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tfo3t"]
+radius = 6.0
+
+[sub_resource type="Gradient" id="Gradient_02ohv"]
+offsets = PackedFloat32Array(0, 0.35, 0.58, 0.9, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0.8392157, 0.45490196, 1, 1, 0.8392157, 0.45490196, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_5up26"]
+gradient = SubResource("Gradient_02ohv")
+width = 14
+height = 14
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="PlayerCharacter" type="CharacterBody2D"]
+motion_mode = 1
+script = ExtResource("1_02ohv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_tfo3t")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = SubResource("GradientTexture2D_5up26")
