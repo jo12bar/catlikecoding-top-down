@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3 uid="uid://bkkxfp4x62ifb"]
+
+[ext_resource type="Script" uid="uid://hkrw5vxp5oic" path="res://detector.gd" id="1_kiji7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8tf4g"]
+size = Vector2(12, 12)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_kiji7"]
+light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_btphw"]
+offsets = PackedFloat32Array(0.571, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_h4hr2"]
+gradient = SubResource("Gradient_btphw")
+width = 12
+height = 12
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Detector" type="Area2D" node_paths=PackedStringArray("sprite")]
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_kiji7")
+sprite = NodePath("Sprite2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_8tf4g")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(1, 0, 0, 1)
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_kiji7")
+texture = SubResource("GradientTexture2D_h4hr2")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
