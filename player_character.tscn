@@ -1,6 +1,9 @@
-[gd_scene load_steps=11 format=3 uid="uid://db55087bfi67s"]
+[gd_scene load_steps=12 format=3 uid="uid://db55087bfi67s"]
 
 [ext_resource type="Script" uid="uid://b6mywa7ljp8nm" path="res://player_character.gd" id="1_02ohv"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_5up26"]
+light_mode = 1
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_tfo3t"]
 radius = 6.0
@@ -53,6 +56,7 @@ color = Color(1, 1, 0.4745098, 0.24705882)
 alpha_curve = SubResource("CurveTexture_5up26")
 
 [node name="PlayerCharacter" type="CharacterBody2D"]
+material = SubResource("CanvasItemMaterial_5up26")
 motion_mode = 1
 script = ExtResource("1_02ohv")
 
