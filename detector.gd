@@ -1,4 +1,9 @@
+class_name Detector
 extends Area2D
+
+
+## Emitted when the detector switches between being invalid or valid.
+signal validity_changed(valid: bool)
 
 
 ## Color for when no objects are on the detector.
@@ -31,6 +36,7 @@ func _process(delta: float) -> void:
 func _on_body_entered(_body: Node2D) -> void:
 	if object_count == 0:
 		sprite.modulate = valid_color
+		validity_changed.emit(true)
 	object_count += 1
 
 
@@ -38,3 +44,4 @@ func _on_body_exited(_body: Node2D) -> void:
 	object_count -= 1
 	if object_count == 0:
 		pulse_progress = 0.0
+		validity_changed.emit(false)
