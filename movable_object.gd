@@ -21,6 +21,9 @@ func _physics_process(delta: float) -> void:
 		velocity *= 1.0 - drag * delta
 		if move_and_slide():
 			resolve_collisions()
+	else:
+		position = round(position)
+		velocity = Vector2.ZERO
 
 
 func apply_impact(impact_velocity: Vector2) -> void:
