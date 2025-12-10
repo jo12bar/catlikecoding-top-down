@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3 uid="uid://ebl4ai8klalx"]
+
+[ext_resource type="Script" uid="uid://b3ed4h11hamby" path="res://lively_light.gd" id="1_fgnsc"]
+
+[sub_resource type="Gradient" id="Gradient_e0an3"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_d4f6b"]
+gradient = SubResource("Gradient_e0an3")
+width = 192
+height = 192
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="LivelyLight" type="Node2D" node_paths=PackedStringArray("light_a", "light_b")]
+script = ExtResource("1_fgnsc")
+light_a = NodePath("LightA")
+light_b = NodePath("LightB")
+
+[node name="LightA" type="PointLight2D" parent="."]
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_d4f6b")
+
+[node name="LightB" type="PointLight2D" parent="."]
+range_item_cull_mask = 2
+shadow_enabled = true
+shadow_item_cull_mask = 2
+texture = SubResource("GradientTexture2D_d4f6b")

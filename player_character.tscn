@@ -1,6 +1,7 @@
-[gd_scene load_steps=12 format=3 uid="uid://db55087bfi67s"]
+[gd_scene load_steps=13 format=3 uid="uid://db55087bfi67s"]
 
 [ext_resource type="Script" uid="uid://b6mywa7ljp8nm" path="res://player_character.gd" id="1_02ohv"]
+[ext_resource type="PackedScene" uid="uid://ebl4ai8klalx" path="res://lively_light.tscn" id="2_5up26"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_5up26"]
 light_mode = 1
@@ -75,3 +76,5 @@ fixed_fps = 60
 interpolate = false
 fract_delta = false
 process_material = SubResource("ParticleProcessMaterial_02ohv")
+
+[node name="LivelyLight" parent="." instance=ExtResource("2_5up26")]
