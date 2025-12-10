@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cgj3hnny3mvci" path="res://movable_object.gd" id="1_qkirx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kedls"]
-size = Vector2(8, 8)
+size = Vector2(7.9, 7.9)
 
 [sub_resource type="Gradient" id="Gradient_kedls"]
 

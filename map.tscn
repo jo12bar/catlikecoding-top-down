@@ -76,3 +76,9 @@ position = Vector2(222, 122)
 
 [node name="MovableObject20" parent="." instance=ExtResource("3_e0an3")]
 position = Vector2(292, 69)
+
+[node name="MovableObject21" parent="." instance=ExtResource("3_e0an3")]
+position = Vector2(108, 61)
+
+[node name="MovableObject22" parent="." instance=ExtResource("3_e0an3")]
+position = Vector2(100, 61)
