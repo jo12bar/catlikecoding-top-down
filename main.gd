@@ -5,16 +5,39 @@ const GAME_SAVE_PATH := "user://game.save"
 const GAME_SAVE_VERSION := 1
 const KEY_GAME_SAVE_VERSION := "version"
 const KEY_MAP_PATH := "map_path"
+const KEY_PER_MAP_DATA := "per_map_data"
 
 const MAP_PATH_PREFIX := "res://maps/"
 
-## File path to the currently-loadedd [GameMap].
-var current_map_path: String
+## The current game's save data.
+var game_save_data := {}
+
+
+func _ready() -> void:
+	# Load game save data if it exists.
+	if FileAccess.file_exists(GAME_SAVE_PATH):
+		var game_save_file := FileAccess.open(GAME_SAVE_PATH, FileAccess.READ)
+		game_save_data = game_save_file.get_var() as Dictionary
+		
+		# Check game save data's version.
+		if game_save_data[KEY_GAME_SAVE_VERSION] > GAME_SAVE_VERSION:
+			printerr(
+				"Tried to load unknown future save file format {}! (expected {} or less)"
+					.format([
+						game_save_data[KEY_GAME_SAVE_VERSION],
+						GAME_SAVE_VERSION
+					], "{}")
+				)
+			game_save_data = {}
+		
+	game_save_data[KEY_GAME_SAVE_VERSION] = GAME_SAVE_VERSION
+	if not game_save_data.has(KEY_PER_MAP_DATA):
+		game_save_data[KEY_PER_MAP_DATA] = {}
 
 
 ## Load the next [GameMap] in the chain.
 func load_next_map() -> void:
-	var split_path := current_map_path.split(".")
+	var split_path := (game_save_data[KEY_MAP_PATH] as String).split(".")
 	var next_map_number := split_path[1].to_int() + 1
 	split_path[1] = str(next_map_number).pad_zeros(3)
 	var next_map_path := ".".join(split_path)
@@ -34,20 +57,6 @@ func load_next_map() -> void:
 func load_continue_map() -> void:
 	if not can_continue():
 		printerr("Tried to continue without a save file!")
-		return
-	
-	var game_save_file := FileAccess.open(GAME_SAVE_PATH, FileAccess.READ)
-	var game_save_data := game_save_file.get_var() as Dictionary
-	
-	# Check game save data's version.
-	if game_save_data[KEY_GAME_SAVE_VERSION] > GAME_SAVE_VERSION:
-		printerr(
-			"Tried to load unknown future save file format {}! (expected {} or less)"
-				.format([
-					game_save_data[KEY_GAME_SAVE_VERSION],
-					GAME_SAVE_VERSION
-				], "{}")
-			)
 		return
 	
 	# Make sure the map path is valid.
@@ -82,17 +91,22 @@ func load_map(map_path: String) -> void:
 ## [param map] should be the [GameMap] itself.
 ##
 ## This takes care of globally tracking the current map and updating save data.
+## Will also set [member GameMap.map_save_data] based on the per-map save data
+## stored in the save file (if it exists).
 func map_loaded(map: GameMap) -> void:
-	current_map_path = map.scene_file_path
+	var map_path := map.scene_file_path
+	game_save_data[KEY_MAP_PATH] = map_path
+	
+	var per_map_data := game_save_data[KEY_PER_MAP_DATA] as Dictionary
+	if not per_map_data.has(map_path):
+		per_map_data[map_path] = {}
+	map.map_save_data = per_map_data[map_path]
 	
 	var game_save_file := FileAccess.open(GAME_SAVE_PATH, FileAccess.WRITE)
-	game_save_file.store_var({
-		KEY_GAME_SAVE_VERSION: GAME_SAVE_VERSION,
-		KEY_MAP_PATH: current_map_path,
-	})
+	game_save_file.store_var(game_save_data)
 
 
 ## Returns [code]true[/code] if there's an existing save game that the player
 ## can continue from. Otherwise, returns [code]false[/code].
 func can_continue() -> bool:
-	return FileAccess.file_exists(GAME_SAVE_PATH)
+	return game_save_data.has(KEY_MAP_PATH)
