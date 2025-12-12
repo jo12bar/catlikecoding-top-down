@@ -25,6 +25,7 @@ func _ready() -> void:
 	# Tell the Main script that this map is loaded
 	Main.map_loaded(self)
 	HUD.show_map_info(self)
+	HUD.show_map_detector_count(valid_detector_count, registered_detector_count)
 
 
 func _process(delta: float) -> void:
@@ -50,3 +51,5 @@ func _on_detector_validity_changed(valid: bool) -> void:
 			Main.load_next_map()
 	else:
 		valid_detector_count -= 1
+	
+	HUD.show_map_detector_count(valid_detector_count, registered_detector_count)

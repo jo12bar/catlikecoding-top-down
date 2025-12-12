@@ -2,11 +2,12 @@
 
 [ext_resource type="Script" uid="uid://c2kfce4iwqg3g" path="res://hud.gd" id="1_37p78"]
 
-[node name="HUD" type="CanvasLayer" node_paths=PackedStringArray("map_name_label", "map_time_label", "new_best_map_time_label")]
+[node name="HUD" type="CanvasLayer" node_paths=PackedStringArray("map_name_label", "map_time_label", "map_detector_count_label", "new_best_map_time_label")]
 layer = 3
 script = ExtResource("1_37p78")
 map_name_label = NodePath("MapNameLabel")
 map_time_label = NodePath("MapTimeLabel")
+map_detector_count_label = NodePath("MapDetectorCountLabel")
 new_best_map_time_label = NodePath("NewBestMapTimeLabel")
 
 [node name="MapNameLabel" type="Label" parent="."]
@@ -23,6 +24,22 @@ offset_right = 384.0
 offset_bottom = 23.0
 theme_override_font_sizes/font_size = 11
 text = "0s"
+horizontal_alignment = 2
+
+[node name="MapDetectorCountLabel" type="Label" parent="."]
+custom_minimum_size = Vector2(60, 0)
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -76.0
+offset_top = -23.0
+offset_right = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 11
+text = "00 / 00"
 horizontal_alignment = 2
 
 [node name="NewBestMapTimeLabel" type="Label" parent="."]
