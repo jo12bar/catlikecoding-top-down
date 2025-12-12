@@ -18,13 +18,32 @@ func load_next_map() -> void:
 		split_path[1] = "001"
 		next_map_path = ".".join(split_path)
 	
-	ResourceLoader.load_threaded_request(next_map_path)
+	load_map(next_map_path)
+
+
+## Load the player's saved Map.
+##
+## Only works if the player actually has valid save data. Use
+## [method Main.can_continue] to check for valid save data before calling this
+## method.
+func load_continue_map() -> void:
+	if not can_continue():
+		printerr("Tried to continue without a save file!")
+		return
+	
+	var game_save_file := FileAccess.open(GAME_SAVE_PATH, FileAccess.READ)
+	load_map(game_save_file.get_as_text())
+
+
+## Load the Map given by [param map_path].
+func load_map(map_path: String) -> void:
+	ResourceLoader.load_threaded_request(map_path)
 	
 	get_tree().paused = true
 	await MapTransition.play_exit_map()
 	
 	get_tree().change_scene_to_packed(
-		ResourceLoader.load_threaded_get(next_map_path)
+		ResourceLoader.load_threaded_get(map_path)
 	)
 	
 	await MapTransition.play_enter_map()
@@ -41,3 +60,9 @@ func map_loaded(map_path: String) -> void:
 	
 	var game_save_file := FileAccess.open(GAME_SAVE_PATH, FileAccess.WRITE)
 	game_save_file.store_string(map_path)
+
+
+## Returns [code]true[/code] if there's an existing save game that the player
+## can continue from. Otherwise, returns [code]false[/code].
+func can_continue() -> bool:
+	return FileAccess.file_exists(GAME_SAVE_PATH)

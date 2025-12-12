@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="catlikecoding-top-down"
-run/main_scene="uid://dbj2e5epfbin8"
+run/main_scene="uid://b55abdfc7wo0m"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
 
