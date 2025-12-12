@@ -9,9 +9,12 @@ var registered_detector_count := 0
 var valid_detector_count := 0
 var current_map_time := 0.0
 
+var player_character: PlayerCharacter
+
 var map_save_data: Dictionary
 
 const KEY_BEST_TIME := "best_time"
+const KEY_BEST_TRAVEL_DISTANCE := "best_travel_distance"
 
 
 func _ready() -> void:
@@ -21,6 +24,10 @@ func _ready() -> void:
 		if detector:
 			registered_detector_count += 1
 			detector.validity_changed.connect(_on_detector_validity_changed)
+		else:
+			var pc := child_node as PlayerCharacter
+			if pc:
+				player_character = pc
 	
 	# Tell the Main script that this map is loaded
 	Main.map_loaded(self)
@@ -33,21 +40,33 @@ func _process(delta: float) -> void:
 	HUD.show_map_time(current_map_time)
 
 
-func _update_best_time() -> void:
+func _update_best_scores() -> void:
 	var new_time := floori(current_map_time)
 	if (
 		not map_save_data.has(KEY_BEST_TIME)
 		or new_time < map_save_data[KEY_BEST_TIME]
 	):
 		map_save_data[KEY_BEST_TIME] = new_time
-		HUD.show_new_best_map_time(new_time)
+	else:
+		new_time = -1
+	
+	var new_travel_distance := floori(player_character.travel_distance)
+	if (
+		not map_save_data.has(KEY_BEST_TRAVEL_DISTANCE)
+		or new_travel_distance < map_save_data[KEY_BEST_TRAVEL_DISTANCE]
+	):
+		map_save_data[KEY_BEST_TRAVEL_DISTANCE] = new_travel_distance
+	else:
+		new_travel_distance = -1
+	
+	HUD.show_new_best_map_scores(new_time, new_travel_distance)
 
 
 func _on_detector_validity_changed(valid: bool) -> void:
 	if valid:
 		valid_detector_count += 1
 		if valid_detector_count == registered_detector_count:
-			_update_best_time()
+			_update_best_scores()
 			Main.load_next_map()
 	else:
 		valid_detector_count -= 1

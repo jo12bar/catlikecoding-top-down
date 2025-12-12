@@ -2,13 +2,14 @@
 
 [ext_resource type="Script" uid="uid://c2kfce4iwqg3g" path="res://hud.gd" id="1_37p78"]
 
-[node name="HUD" type="CanvasLayer" node_paths=PackedStringArray("map_name_label", "map_time_label", "map_detector_count_label", "new_best_map_time_label")]
+[node name="HUD" type="CanvasLayer" node_paths=PackedStringArray("map_name_label", "map_time_label", "map_detector_count_label", "map_travel_distance_label", "new_best_map_scores_label")]
 layer = 3
 script = ExtResource("1_37p78")
 map_name_label = NodePath("MapNameLabel")
 map_time_label = NodePath("MapTimeLabel")
 map_detector_count_label = NodePath("MapDetectorCountLabel")
-new_best_map_time_label = NodePath("NewBestMapTimeLabel")
+map_travel_distance_label = NodePath("MapTravelDistanceLabel")
+new_best_map_scores_label = NodePath("NewBestMapScoresLabel")
 
 [node name="MapNameLabel" type="Label" parent="."]
 offset_left = 16.0
@@ -42,7 +43,18 @@ theme_override_font_sizes/font_size = 11
 text = "00 / 00"
 horizontal_alignment = 2
 
-[node name="NewBestMapTimeLabel" type="Label" parent="."]
+[node name="MapTravelDistanceLabel" type="Label" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -23.0
+offset_right = 75.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 11
+text = "___px"
+
+[node name="NewBestMapScoresLabel" type="Label" parent="."]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -54,4 +66,7 @@ offset_right = 67.5
 offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
-text = "New best time: _s"
+text = "New best time: _s
+New best travel distance: ___px"
+horizontal_alignment = 1
+vertical_alignment = 1
