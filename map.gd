@@ -42,19 +42,13 @@ func _process(delta: float) -> void:
 
 func _update_best_scores() -> void:
 	var new_time := floori(current_map_time)
-	if (
-		not map_save_data.has(KEY_BEST_TIME)
-		or new_time < map_save_data[KEY_BEST_TIME]
-	):
+	if not has_best_time() or new_time < get_best_time():
 		map_save_data[KEY_BEST_TIME] = new_time
 	else:
 		new_time = -1
 	
 	var new_travel_distance := floori(player_character.travel_distance)
-	if (
-		not map_save_data.has(KEY_BEST_TRAVEL_DISTANCE)
-		or new_travel_distance < map_save_data[KEY_BEST_TRAVEL_DISTANCE]
-	):
+	if not has_best_travel_distance() or new_travel_distance < get_best_travel_distance():
 		map_save_data[KEY_BEST_TRAVEL_DISTANCE] = new_travel_distance
 	else:
 		new_travel_distance = -1
@@ -72,3 +66,24 @@ func _on_detector_validity_changed(valid: bool) -> void:
 		valid_detector_count -= 1
 	
 	HUD.show_map_detector_count(valid_detector_count, registered_detector_count)
+
+
+## Get the best time for this map. Only valid if [method has_best_time] returns [code]true[/code].
+func get_best_time() -> int:
+	return map_save_data[KEY_BEST_TIME]
+
+
+## Returns [code]true[/code] if this map has a best time saved.
+func has_best_time() -> bool:
+	return map_save_data.has(KEY_BEST_TIME)
+
+
+## Get the best travel distance for this map. Only valid if [method has_best_travel_distance]
+## returns [code]true[/code].
+func get_best_travel_distance() -> int:
+	return map_save_data[KEY_BEST_TRAVEL_DISTANCE]
+
+
+## Returns [code]true[/code] if this map has a best travel distance saved.
+func has_best_travel_distance() -> bool:
+	return map_save_data.has(KEY_BEST_TRAVEL_DISTANCE)

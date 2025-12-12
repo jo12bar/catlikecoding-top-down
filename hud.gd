@@ -8,6 +8,9 @@ extends CanvasLayer
 @export var map_travel_distance_label: Label
 @export var new_best_map_scores_label: Label
 
+var map_time_text: String
+var map_travel_distance_text: String
+
 
 func _ready() -> void:
 	visible = false
@@ -15,14 +18,25 @@ func _ready() -> void:
 
 
 func show_map_info(map: GameMap) -> void:
+	if map.has_best_time():
+		map_time_text = "%%ds (%ds)" % map.get_best_time()
+	else:
+		map_time_text = "%ds"
+	
+	if map.has_best_travel_distance():
+		map_travel_distance_text = "%%dpx (%dpx)" % map.get_best_travel_distance()
+	else:
+		map_travel_distance_text = "%dpx"
+	
 	map_name_label.text = map.map_name
 	show_map_time(0.0)
+	show_travel_distance(0.0)
 	visible = true
 	new_best_map_scores_label.visible = false
 
 
 func show_map_time(time: float) -> void:
-	map_time_label.text = "%ds" % time
+	map_time_label.text = map_time_text % time
 
 
 ## Show new best map scores. Setting any parameter to [code]-1[/code] indicates
@@ -50,4 +64,4 @@ func show_map_detector_count(valid: int, total: int) -> void:
 
 
 func show_travel_distance(distance: float) -> void:
-	map_travel_distance_label.text = "%dpx" % distance
+	map_travel_distance_label.text = map_travel_distance_text % distance
