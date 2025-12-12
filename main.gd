@@ -8,11 +8,11 @@ const KEY_MAP_PATH := "map_path"
 
 const MAP_PATH_PREFIX := "res://maps/"
 
-## File path to the currently-loadedd Map.
+## File path to the currently-loadedd [GameMap].
 var current_map_path: String
 
 
-## Load the next map in the chain.
+## Load the next [GameMap] in the chain.
 func load_next_map() -> void:
 	var split_path := current_map_path.split(".")
 	var next_map_number := split_path[1].to_int() + 1
@@ -26,7 +26,7 @@ func load_next_map() -> void:
 	load_map(next_map_path)
 
 
-## Load the player's saved Map.
+## Load the player's saved [GameMap].
 ##
 ## Only works if the player actually has valid save data. Use
 ## [method Main.can_continue] to check for valid save data before calling this
@@ -62,7 +62,7 @@ func load_continue_map() -> void:
 	load_map(map_path)
 
 
-## Load the Map given by [param map_path].
+## Load the [GameMap] scene given by the resource path [param map_path].
 func load_map(map_path: String) -> void:
 	ResourceLoader.load_threaded_request(map_path)
 	
@@ -77,18 +77,18 @@ func load_map(map_path: String) -> void:
 	get_tree().paused = false
 
 
-## To be called by Map's after they've been loaded.
+## To be called by [GameMap]'s after they've been loaded.
 ##
-## [param map_path] should be the Map scene's own resource path.
+## [param map] should be the [GameMap] itself.
 ##
-## This takes care of globally tracking the current Map and updating save data.
-func map_loaded(map_path: String) -> void:
-	current_map_path = map_path
+## This takes care of globally tracking the current map and updating save data.
+func map_loaded(map: GameMap) -> void:
+	current_map_path = map.scene_file_path
 	
 	var game_save_file := FileAccess.open(GAME_SAVE_PATH, FileAccess.WRITE)
 	game_save_file.store_var({
 		KEY_GAME_SAVE_VERSION: GAME_SAVE_VERSION,
-		KEY_MAP_PATH: map_path,
+		KEY_MAP_PATH: current_map_path,
 	})
 
 

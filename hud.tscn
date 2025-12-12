@@ -1,0 +1,25 @@
+[gd_scene load_steps=2 format=3 uid="uid://4pn6oishv2b0"]
+
+[ext_resource type="Script" uid="uid://c2kfce4iwqg3g" path="res://hud.gd" id="1_37p78"]
+
+[node name="HUD" type="CanvasLayer" node_paths=PackedStringArray("map_name_label", "map_time_label")]
+layer = 3
+script = ExtResource("1_37p78")
+map_name_label = NodePath("MapNameLabel")
+map_time_label = NodePath("MapTimeLabel")
+
+[node name="MapNameLabel" type="Label" parent="."]
+offset_left = 16.0
+offset_right = 75.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 11
+text = "Map Name"
+
+[node name="MapTimeLabel" type="Label" parent="."]
+custom_minimum_size = Vector2(60, 0)
+offset_left = 324.0
+offset_right = 384.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 11
+text = "0s"
+horizontal_alignment = 2

@@ -8,6 +8,7 @@
 
 [node name="Map" type="Node"]
 script = ExtResource("1_nj66f")
+map_name = "Some Random BS"
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
 texture_filter = 1

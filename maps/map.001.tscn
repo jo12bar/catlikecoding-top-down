@@ -8,6 +8,7 @@
 
 [node name="Map" type="Node"]
 script = ExtResource("1_p5exx")
+map_name = "A Fresh Start"
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
 texture_filter = 1

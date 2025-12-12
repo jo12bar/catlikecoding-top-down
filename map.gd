@@ -1,8 +1,13 @@
+class_name GameMap
 extends Node
 
 
+## The name of this map, shown in the HUD.
+@export var map_name = "Map"
+
 var registered_detector_count := 0
 var valid_detector_count := 0
+var current_map_time := 0.0
 
 
 func _ready() -> void:
@@ -14,7 +19,13 @@ func _ready() -> void:
 			detector.validity_changed.connect(_on_detector_validity_changed)
 	
 	# Tell the Main script that this map is loaded
-	Main.map_loaded(scene_file_path)
+	Main.map_loaded(self)
+	HUD.show_map_info(self)
+
+
+func _process(delta: float) -> void:
+	current_map_time += delta
+	HUD.show_map_time(current_map_time)
 
 
 func _on_detector_validity_changed(valid: bool) -> void:
