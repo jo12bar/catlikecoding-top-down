@@ -2,6 +2,11 @@ extends Node
 
 
 const GAME_SAVE_PATH := "user://game.save"
+const GAME_SAVE_VERSION := 1
+const KEY_GAME_SAVE_VERSION := "version"
+const KEY_MAP_PATH := "map_path"
+
+const MAP_PATH_PREFIX := "res://maps/"
 
 ## File path to the currently-loadedd Map.
 var current_map_path: String
@@ -32,7 +37,29 @@ func load_continue_map() -> void:
 		return
 	
 	var game_save_file := FileAccess.open(GAME_SAVE_PATH, FileAccess.READ)
-	load_map(game_save_file.get_as_text())
+	var game_save_data := game_save_file.get_var() as Dictionary
+	
+	# Check game save data's version.
+	if game_save_data[KEY_GAME_SAVE_VERSION] > GAME_SAVE_VERSION:
+		printerr(
+			"Tried to load unknown future save file format {}! (expected {} or less)"
+				.format([
+					game_save_data[KEY_GAME_SAVE_VERSION],
+					GAME_SAVE_VERSION
+				], "{}")
+			)
+		return
+	
+	# Make sure the map path is valid.
+	var map_path := game_save_data[KEY_MAP_PATH] as String
+	if (
+		not map_path.begins_with(MAP_PATH_PREFIX)
+		or map_path.contains("..")
+	):
+		printerr('Invalid map path "{0}"!'.format([map_path]))
+		return
+	
+	load_map(map_path)
 
 
 ## Load the Map given by [param map_path].
@@ -59,7 +86,10 @@ func map_loaded(map_path: String) -> void:
 	current_map_path = map_path
 	
 	var game_save_file := FileAccess.open(GAME_SAVE_PATH, FileAccess.WRITE)
-	game_save_file.store_string(map_path)
+	game_save_file.store_var({
+		KEY_GAME_SAVE_VERSION: GAME_SAVE_VERSION,
+		KEY_MAP_PATH: map_path,
+	})
 
 
 ## Returns [code]true[/code] if there's an existing save game that the player
