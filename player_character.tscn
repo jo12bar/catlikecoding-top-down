@@ -56,10 +56,11 @@ gravity = Vector3(0, 0, 0)
 color = Color(1, 1, 0.4745098, 0.24705882)
 alpha_curve = SubResource("CurveTexture_5up26")
 
-[node name="PlayerCharacter" type="CharacterBody2D"]
+[node name="PlayerCharacter" type="CharacterBody2D" node_paths=PackedStringArray("collision_shape")]
 material = SubResource("CanvasItemMaterial_5up26")
 motion_mode = 1
 script = ExtResource("1_02ohv")
+collision_shape = NodePath("CollisionShape2D")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_tfo3t")

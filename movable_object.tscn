@@ -18,10 +18,11 @@ fill_to = Vector2(1, 0.5)
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_qkirx"]
 polygon = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
 
-[node name="MovableObject" type="CharacterBody2D"]
+[node name="MovableObject" type="CharacterBody2D" node_paths=PackedStringArray("collision_shape")]
 collision_layer = 3
 motion_mode = 1
 script = ExtResource("1_qkirx")
+collision_shape = NodePath("CollisionShape2D")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_kedls")

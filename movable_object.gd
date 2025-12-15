@@ -1,5 +1,5 @@
 class_name MovableObject
-extends CharacterBody2D
+extends InteractiveObject
 
 
 ## Drag factor (in px/s/s) that slowly stops the object from sliding over time.

@@ -1,5 +1,5 @@
 class_name PlayerCharacter
-extends CharacterBody2D
+extends InteractiveObject
 
 
 ## Speed in pixels per second.
@@ -23,6 +23,13 @@ func _physics_process(_delta: float) -> void:
 		resolve_collisions()
 	
 	travel_distance += last_position.distance_to(position)
+	last_position = position
+
+
+func displace(offset: Vector2) -> void:
+	# Update the last_position after getting displaced to avoid adding to our
+	# travel distance.
+	super(offset)
 	last_position = position
 
 
