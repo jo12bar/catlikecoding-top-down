@@ -12,6 +12,7 @@ extends Area2D
 @export var sprite: AnimatedSprite2D
 @export var collision_shape: CollisionShape2D
 @export var particles: GPUParticles2D
+@export var line: Line2D
 
 var is_active := true
 
@@ -29,6 +30,9 @@ func _ready() -> void:
 		destination.sprite.modulate = valid_color
 		particles.modulate = valid_color
 		destination.particles.modulate = valid_color
+		line.modulate = valid_color
+		line.add_point(Vector2.ZERO)
+		line.add_point(destination.position - position)
 
 
 func _physics_process(_delta: float) -> void:
@@ -56,6 +60,7 @@ func _on_destination_validity_changed(valid: bool) -> void:
 	var color := valid_color if valid else invalid_color
 	sprite.modulate = color
 	destination.sprite.modulate = color
+	line.modulate = color
 
 
 func _on_body_entered(body: Node2D) -> void:

@@ -35,6 +35,9 @@ position = Vector2(72, 120)
 [node name="MovableObject" parent="." instance=ExtResource("5_obykw")]
 position = Vector2(200, 120)
 
+[node name="MovableObject4" parent="." instance=ExtResource("5_obykw")]
+position = Vector2(200, 136)
+
 [node name="MovableObject2" parent="." instance=ExtResource("5_obykw")]
 position = Vector2(216, 120)
 
@@ -47,6 +50,11 @@ destination = NodePath("../TeleporterDestination")
 
 [node name="TeleporterSource2" parent="." node_paths=PackedStringArray("destination") instance=ExtResource("6_jyl2p")]
 position = Vector2(88, 72)
+valid_color = Color(1, 1, 0, 0.5019608)
+destination = NodePath("../TeleporterDestination2")
+
+[node name="TeleporterSource4" parent="." node_paths=PackedStringArray("destination") instance=ExtResource("6_jyl2p")]
+position = Vector2(312, 104)
 valid_color = Color(1, 1, 0, 0.5019608)
 destination = NodePath("../TeleporterDestination2")
 

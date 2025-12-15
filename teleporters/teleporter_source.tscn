@@ -1,7 +1,8 @@
-[gd_scene load_steps=14 format=3 uid="uid://0rxln0tdngj"]
+[gd_scene load_steps=16 format=3 uid="uid://0rxln0tdngj"]
 
 [ext_resource type="Script" uid="uid://2gyui7f5omo0" path="res://teleporters/teleporter_source.gd" id="1_8fdja"]
 [ext_resource type="Texture2D" uid="uid://cekjy181qgf6o" path="res://teleporters/teleporter_source.png" id="2_yru7e"]
+[ext_resource type="Shader" uid="uid://cl181jtepxaig" path="res://teleporters/teleporter_line.gdshader" id="3_yru7e"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bm8ww"]
 size = Vector2(16, 16)
@@ -71,11 +72,15 @@ emission_shape = 3
 emission_box_extents = Vector3(6, 6, 0)
 gravity = Vector3(0, 0, 0)
 
-[node name="TeleporterSource" type="Area2D" node_paths=PackedStringArray("sprite", "collision_shape", "particles")]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_076io"]
+shader = ExtResource("3_yru7e")
+
+[node name="TeleporterSource" type="Area2D" node_paths=PackedStringArray("sprite", "collision_shape", "particles", "line")]
 script = ExtResource("1_8fdja")
 sprite = NodePath("AnimatedSprite2D")
 collision_shape = NodePath("CollisionShape2D")
 particles = NodePath("GPUParticles2D")
+line = NodePath("Line2D")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_bm8ww")
@@ -86,7 +91,7 @@ texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_661w4")
 animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.79586387
+frame_progress = 0.21229945
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="."]
 material = SubResource("CanvasItemMaterial_capl1")
@@ -99,6 +104,12 @@ fixed_fps = 60
 interpolate = false
 fract_delta = false
 process_material = SubResource("ParticleProcessMaterial_h7m5w")
+
+[node name="Line2D" type="Line2D" parent="."]
+z_index = 1000
+material = SubResource("ShaderMaterial_076io")
+width = 3.0
+texture_mode = 1
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]
