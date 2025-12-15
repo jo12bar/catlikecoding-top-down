@@ -22,6 +22,7 @@ func _ready() -> void:
 	if not destination:
 		is_active = false
 		sprite.modulate = invalid_color
+		set_physics_process(false)
 	else:
 		destination.validity_changed.connect(_on_destination_validity_changed)
 		sprite.modulate = valid_color
@@ -33,6 +34,7 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	# Check that destination is empty and that this source has objects.
 	if not is_active or objects.is_empty():
+		set_physics_process(false)
 		return
 	
 	# Translate our collision shape's bounding box to world coordinates.
@@ -50,6 +52,7 @@ func _physics_process(_delta: float) -> void:
 
 func _on_destination_validity_changed(valid: bool) -> void:
 	is_active = valid
+	set_physics_process(valid)
 	var color := valid_color if valid else invalid_color
 	sprite.modulate = color
 	destination.sprite.modulate = color
@@ -59,6 +62,7 @@ func _on_body_entered(body: Node2D) -> void:
 	var object := body as InteractiveObject
 	if object:
 		objects.push_back(object)
+		set_physics_process(true)
 
 
 func _on_body_exited(body: Node2D) -> void:
